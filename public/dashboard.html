@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Bank iPay - Trang chủ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="image/Gemini_Generated_Image_l5l794l5l794l5l7-removebg-preview.png" alt="TV Bank Logo" class="header-logo">
+                <span>TV Bank iPay</span>
+            </div>
+            <div class="header-right">
+                <span class="user-greeting" id="userGreeting">Xin chào, Khách hàng!</span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#" class="active"><i class="fas fa-home"></i> Trang chủ</a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i> Tài khoản</a></li>
+                <li><a href="#"><i class="fas fa-exchange-alt"></i> Chuyển tiền</a></li>
+                <li><a href="#"><i class="fas fa-history"></i> Lịch sử GD</a></li>
+                <li><a href="#"><i class="fas fa-credit-card"></i> Thẻ</a></li>
+                <li><a href="#"><i class="fas fa-handshake"></i> Vay</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Cài đặt</a></li>
+                </ul>
+        </nav>
+
+        <main class="dashboard-main-content">
+            <h1>Chào mừng bạn đến với TV Bank iPay!</h1>
+            <p>Đây là trang chủ mô phỏng dịch vụ ngân hàng trực tuyến của bạn.</p>
+
+            <div class="feature-card">
+                <h3>Số dư khả dụng</h3>
+                <p class="balance">******** VND</p>
+                <button class="btn-primary-small">Hiển thị số dư</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>Các giao dịch gần đây</h3>
+                <ul>
+                    <li>Chuyển tiền: 500,000 VND - Ngày 25/07/2025</li>
+                    <li>Thanh toán hóa đơn: 150,000 VND - Ngày 24/07/2025</li>
+                    <li>Rút tiền ATM: 1,000,000 VND - Ngày 23/07/2025</li>
+                </ul>
+                <a href="#">Xem tất cả</a>
+            </div>
+
+            <div class="chatbot-widget" id="chatbotWidget">
+                <div class="chatbot-header">
+                    <span>Chatbot TV Bank</span>
+                    <div class="chatbot-header-buttons">
+    <button class="maximize-chatbot-btn" onclick="maximizeChatbot()" title="Phóng to"><i class="fas fa-expand"></i></button>
+    <button class="close-chatbot-btn" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+  </div>
+                    
+                </div>
+                <div class="chatbot-messages" id="chatbotMessages">
+                    <div class="message bot-message">Chào bạn, tôi là Chatbot TV Bank. Tôi có thể giúp gì cho bạn?</div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="chatbotInput" placeholder="Nhập câu hỏi của bạn...">
+                    <button id="sendChatbotBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="chatbot-toggle-bubble" id="chatbotToggleBubble" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+
+   <script src="https://unpkg.com/sanitize-html@latest/dist/sanitize-html.min.js"></script>
+    <script src="dashboard-script.js"></script>
+</html>

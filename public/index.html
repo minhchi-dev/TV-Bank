@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trí Việt Bank - Đăng nhập, Đăng ký, Quên mật khẩu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="top-left-logo"> <img src="image/logo.png" alt="VietinBank Logo">
+    </div>
+    <div class="container">
+        <img class="form-logo" src="image/Gemini_Generated_Image_l5l794l5l794l5l7-removebg-preview.png" alt="TV Bank Logo">
+
+        <div id="loginSection" class="section active">
+            <h2>Đăng nhập Internet Banking</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập / Số điện thoại</label>
+                    <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập hoặc SĐT" required>
+                </div>
+                <div class="form-group password-toggle-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
+                    <span class="toggle-password" onclick="togglePasswordVisibility('password')">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                <div id="loginErrorMessage" class="error-message" style="display: none;"></div>
+                <button type="submit" class="btn-primary">Đăng nhập</button>
+            </form>
+            <div class="links">
+
+                <a href="#" onclick="showSection('forgotPasswordSection'); return false;">Quên mật khẩu?</a>
+                <a href="#" onclick="showSection('registerSection'); return false;">Đăng ký tài khoản mới</a>
+            </div>
+        </div>
+
+<div id="registerSection" class="section">
+    <h2>Đăng ký tài khoản mới</h2>
+    <form id="registerForm">
+        <div class="form-group">
+            <label for="regFullName">Họ và tên</label>
+            <input type="text" id="regFullName" name="regFullName" placeholder="Nhập họ và tên của bạn" required>
+        </div>
+        <div class="form-group">
+            <label for="regPhone">Số điện thoại</label>
+            <input type="text" id="regPhone" name="regPhone" placeholder="Số điện thoại của bạn (làm tên đăng nhập)" required>
+        </div>
+        <div class="form-group">
+            <label for="id_card">Số CMND/CCCD</label>
+            <input type="text" id="id_card" name="id_card" placeholder="Nhập số CMND/CCCD" required>
+        </div>
+        <div class="form-group">
+            <label for="dob">Ngày sinh</label>
+            <input type="date" id="dob" name="dob" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email của bạn" required>
+        </div>
+        <div class="form-group password-toggle-group">
+            <label for="regPassword">Mật khẩu mới</label>
+            <input type="password" id="regPassword" name="regPassword" placeholder="Nhập mật khẩu mới" required>
+            <span class="toggle-password specific-password-toggle" onclick="togglePasswordVisibility('regPassword')">
+                <i class="fas fa-eye"></i>
+            </span>
+            <small class="form-text text-muted">Mật khẩu tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</small>
+        </div>
+        <div class="form-group password-toggle-group">
+            <label for="regConfirmPassword">Xác nhận mật khẩu</label>
+            <input type="password" id="regConfirmPassword" name="regConfirmPassword" placeholder="Nhập lại mật khẩu mới" required>
+            <span class="toggle-password" onclick="togglePasswordVisibility('regConfirmPassword')">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <div id="registerErrorMessage" class="error-message" style="display: none;"></div>
+        <button type="submit" class="btn-primary">Đăng ký</button>
+    </form>
+    <div class="links">
+        <a href="#" onclick="showSection('loginSection'); return false;">Quay lại Đăng nhập</a>
+    </div>
+</div>
+
+<div id="registerOtpSection" class="section">
+    <h2>Xác nhận OTP Đăng ký</h2>
+    <p style="margin-bottom: 25px;">Mã OTP đã được gửi đến số điện thoại/email của bạn. Vui lòng nhập mã để hoàn tất đăng ký.</p>
+    <form id="verifyRegisterOtpForm">
+        <div class="form-group">
+            <label for="registerOtp">Mã OTP</label>
+            <input type="text" id="registerOtp" name="registerOtp" placeholder="Nhập mã OTP" required>
+        </div>
+        <button type="submit" class="btn-primary">Xác nhận Đăng ký</button>
+    </form>
+    <div class="links">
+        <a href="#" onclick="showSection('registerSection'); return false;">Quay lại</a>
+        <a href="#" onclick="alert('Đang gửi lại mã OTP...'); return false;">Gửi lại mã OTP</a>
+    </div>
+</div>
+
+<div id="forgotPasswordSection" class="section">
+    <h2>Quên mật khẩu?</h2>
+    <p style="margin-bottom: 25px;">Vui lòng nhập thông tin để đặt lại mật khẩu của bạn.</p>
+    <form id="forgotPasswordForm">
+        <div class="form-group">
+            <label for="usernameOrPhone">Nhập Gmail hoặc Số điện thoại</label>
+            <input type="text" id="usernameOrPhone" name="usernameOrPhone" placeholder="Nhập Gmail hoặc SĐT" required>
+        </div>
+        <button type="submit" class="btn-primary">Tiếp tục</button>
+    </form>
+    <div class="links">
+        <a href="#" onclick="showSection('loginSection'); return false;">Quay lại Đăng nhập</a>
+    </div>
+</div>
+
+<div id="verifyPasswordOtpSection" class="section">
+    <h2>Xác nhận OTP</h2>
+    <p id="otpMessagePassword" style="margin-bottom: 25px;">Mã OTP đã được gửi đến số điện thoại/email của bạn. Vui lòng nhập mã để đặt lại mật khẩu.</p>
+    <form id="verifyPasswordOtpForm">
+        <div class="form-group">
+            <label for="passwordOtp">Mã OTP</label>
+            <input type="text" id="passwordOtp" name="passwordOtp" placeholder="Nhập mã OTP" required>
+        </div>
+        <button type="submit" class="btn-primary">Xác nhận</button>
+    </form>
+    <div class="links">
+        <a href="#" onclick="showSection('forgotPasswordSection'); return false;">Quay lại</a>
+        <a href="#" onclick="alert('Đang gửi lại mã OTP...'); return false;">Gửi lại mã OTP</a>
+    </div>
+</div>
+
+<div id="resetPasswordSection" class="section">
+    <h2>Đặt lại mật khẩu mới</h2>
+    <p style="margin-bottom: 25px;">Vui lòng nhập mật khẩu mới của bạn.</p>
+    <form id="resetPasswordForm">
+        <div class="form-group password-toggle-group">
+            <label for="resetNewPassword">Mật khẩu mới</label>
+            <input type="password" id="resetNewPassword" name="resetNewPassword" placeholder="Nhập mật khẩu mới" required>
+            <span class="toggle-password specific-password-toggle" onclick="togglePasswordVisibility('resetNewPassword')">
+                <i class="fas fa-eye"></i>
+            </span>
+            <small class="form-text text-muted">Mật khẩu tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</small>
+        </div>
+        <div class="form-group password-toggle-group">
+            <label for="resetConfirmPassword">Xác nhận mật khẩu mới</label>
+            <input type="password" id="resetConfirmPassword" name="resetConfirmPassword" placeholder="Nhập lại mật khẩu mới" required>
+            <span class="toggle-password" onclick="togglePasswordVisibility('resetConfirmPassword')">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <button type="submit" class="btn-primary">Xác nhận</button>
+    </form>
+    <div class="links">
+        <a href="#" onclick="showSection('loginSection'); return false;">Quay lại Đăng nhập</a>
+    </div>
+</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

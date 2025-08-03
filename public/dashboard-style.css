@@ -1,0 +1,480 @@
+/* dashboard-style.css - Updated for header and button colors from image, and flexible chatbot message width */
+
+:root {
+    --primary-color: #004D99; /* Màu xanh dương đậm của VietinBank / TV Bank, dùng cho nút đăng nhập và các điểm nhấn chính */
+    --light-blue-gradient-start: #ADD8E6; /* Màu xanh dương nhạt cho bắt đầu gradient header */
+    --light-blue-gradient-end: #87CEEB;   /* Màu xanh dương trung bình cho kết thúc gradient header */
+    --background-dark: #1a1a2e; /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --background-light: #2c2c4d; /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --text-light: #e0e0e0; /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --text-muted: #a0a0a0; /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --border-dark: #44446e; /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --shadow-dark: rgba(0, 0, 0, 0.4); /* Giữ lại cho phong cách công nghệ hiện đại ở các phần khác nếu có */
+    --button-hover-dark: #003366; /* Màu hover cho nút, tối hơn primary-color */
+    --success-color: #28a745;
+    --error-color: #dc3545; /* Vẫn giữ màu đỏ cho logout để dễ phân biệt, hoặc có thể đổi thành primary-color */
+    --header-text-dark: #004d99; /* Màu chữ đậm cho tương phản trên nền sáng */
+
+    /* Các biến cũ nếu bạn muốn giữ lại cho các phần khác không thay đổi */
+    --primary-blue: #004D99; /* Đảm bảo biến này vẫn tồn tại nếu được sử dụng ở nơi khác */
+    --light-blue: #E0F2F7;
+    --text-color: #333;
+    --placeholder-color: #999;
+    --border-color: #ccc;
+    --focus-border-color: #007bff;
+    --button-hover: #003366;
+    --dashboard-bg-light: #f5f7f9; /* Nền nhẹ cho dashboard */
+    --card-bg: #fff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    color: var(--text-color); /* Mặc định dùng text-color cũ */
+    background-color: var(--dashboard-bg-light); /* Nền cho dashboard */
+}
+
+/* --- Dashboard Styles --- */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    background: linear-gradient(90deg, var(--light-blue-gradient-start), var(--light-blue-gradient-end)); /* Áp dụng gradient từ hình */
+    color: var(--header-text-dark); /* Đổi màu chữ cho phù hợp với nền sáng */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Giảm độ đậm của bóng đổ */
+    backdrop-filter: blur(0px); /* Bỏ blur nếu không cần thiết trên nền sáng */
+    border-bottom: 1px solid rgba(0, 77, 153, 0.3); /* Border nhẹ nhàng hơn */
+    border-radius: 12px; /* Thêm bo góc cho header như trong hình */
+    margin: 15px; /* Thêm margin để header không dính vào cạnh màn hình */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--header-text-dark); /* Chữ ở header bên trái đậm */
+}
+
+.header-logo {
+    height: 60px; /* Giữ nguyên chiều cao */
+    margin-right: 15px; /* Điều chỉnh margin */
+    filter: none; /* Bỏ hiệu ứng glow để trông sạch sẽ hơn như hình */
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-greeting {
+    margin-right: 20px;
+    font-size: 16px;
+    color: var(--header-text-dark); /* Màu chữ cho user greeting */
+}
+
+.logout-btn {
+    background-color: var(--primary-color); /* Sử dụng màu xanh đậm như nút đăng nhập trong hình */
+    color: white;
+    border: none;
+    padding: 12px 20px; /* Điều chỉnh padding */
+    border-radius: 8px; /* Bo góc như hình */
+    cursor: pointer;
+    font-size: 16px; /* Điều chỉnh font size */
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Thêm transform transition */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Điều chỉnh bóng đổ */
+}
+
+.logout-btn:hover {
+    background-color: var(--button-hover-dark); /* Màu hover tối hơn */
+    transform: translateY(-2px); /* Thêm hiệu ứng lift */
+}
+
+.logout-btn i {
+    margin-right: 10px; /* Điều chỉnh margin icon */
+}
+
+.dashboard-nav {
+    background-color: #e9ecef; /* Light grey for nav */
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.dashboard-nav li {
+    margin: 0 15px;
+}
+
+.dashboard-nav a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a.active {
+    background-color: var(--primary-blue);
+    color: #fff;
+}
+
+.dashboard-nav a i {
+    margin-right: 8px;
+}
+
+.dashboard-main-content {
+    flex-grow: 1; /* Takes remaining space */
+    padding: 30px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--shadow-light);
+    position: relative; /* For chatbot positioning */
+}
+
+.dashboard-main-content h1 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.dashboard-main-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.feature-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary-blue);
+}
+
+.feature-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.feature-card .balance {
+    font-size: 28px;
+    font-weight: bold;
+    color: #28a745; /* Green for balance */
+    margin-bottom: 15px;
+}
+
+.btn-primary-small {
+    background-color: var(--primary-blue);
+    color: #fff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary-small:hover {
+    background-color: var(--button-hover);
+}
+
+.feature-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.feature-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 15px;
+    color: #555;
+}
+
+.feature-card ul li:last-child {
+    border-bottom: none;
+}
+
+.feature-card a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.feature-card a:hover {
+    color: var(--button-hover);
+    text-decoration: underline;
+}
+
+
+/* --- Chatbot Specific Styles --- */
+.chatbot-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 350px;
+    height: 450px;
+    background-color: var(--card-bg); /* Use card background for widget */
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    transform: translateY(calc(100% + 50px)); /* Hidden by default */
+    transition: transform 0.3s ease-in-out;
+    background-color: #1A1A2E; /* Màu nền tối hơn cho chatbot như trong hình */
+    border: 1px solid #44446e;
+}
+
+.chatbot-widget.active {
+    transform: translateY(0); /* Visible when active */
+}
+
+.chatbot-header {
+    background-color: var(--primary-blue); /* Giữ màu xanh đậm cho header chatbot */
+    color: #fff;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #003366; /* Border đậm hơn */
+}
+
+.close-chatbot-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.close-chatbot-btn:hover {
+    opacity: 1;
+}
+
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #1A1A2E; /* Nền tối cho khu vực tin nhắn */
+    border-bottom: 1px solid #333;
+    scroll-behavior: smooth; /* Cuộn mượt mà */
+}
+
+.message {
+    padding: 12px 18px; /* Tăng padding một chút để trông đầy đặn hơn */
+    border-radius: 10px; /* Bo góc mềm mại hơn */
+    margin-bottom: 12px;
+    max-width: 75%; /* Giảm max-width một chút để tin nhắn ngắn trông gọn hơn. Có thể điều chỉnh 70%-85% tùy ý */
+    word-wrap: break-word; /* Đảm bảo từ dài vẫn ngắt dòng */
+    font-size: 15px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1); /* Bóng đổ nhẹ nhàng hơn */
+    display: inline-block; /* Quan trọng: để box có kích thước theo nội dung */
+    /* Loại bỏ align-self ở đây và áp dụng cho từng loại tin nhắn cụ thể */
+}
+
+.bot-message {
+    background-color: #2C2C4D; /* Nền xanh đậm hơn cho tin nhắn bot */
+    color: #e0e0e0; /* Màu chữ sáng cho tin nhắn bot */
+    border-bottom-left-radius: 4px; /* Giữ một góc vuông */
+    border: 1px solid #44446e; /* Border nhẹ */
+    float: left; /* Đẩy tin nhắn bot sang trái */
+    clear: both; /* Đảm bảo tin nhắn bot không bị float cạnh tin nhắn user */
+}
+
+.user-message {
+    background-color: #004D99; /* Màu xanh đậm của bạn cho tin nhắn user */
+    color: #fff;
+    border-bottom-right-radius: 4px; /* Giữ một góc vuông */
+    border: 1px solid #004D99; /* Border cùng màu */
+    float: right; /* Đẩy tin nhắn user sang phải */
+    clear: both; /* Đảm bảo tin nhắn user không bị float cạnh tin nhắn bot */
+}
+
+/* Clearfix cho container tin nhắn để đảm bảo bố cục đúng khi dùng float */
+.chatbot-messages::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+
+.chatbot-input {
+    display: flex;
+    padding: 15px;
+    background-color: #2C2C4D; /* Màu nền cho khu vực input */
+    border-top: 1px solid #44446e; /* Border trên khu vực input */
+}
+
+.chatbot-input input {
+    flex-grow: 1;
+    padding: 12px 20px; /* Tăng padding input */
+    border: 1px solid #004D99; /* Border màu xanh cho input */
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    margin-right: 12px;
+    background-color: #1A1A2E; /* Nền input tối hơn */
+    color: #e0e0e0; /* Chữ input sáng */
+}
+
+.chatbot-input input::placeholder {
+    color: #a0a0a0; /* Placeholder màu xám nhạt */
+}
+
+.chatbot-input button {
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 45px; /* Kích thước nút gửi */
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-input button:hover {
+    background-color: var(--button-hover);
+}
+
+/* New: Chatbot toggle bubble */
+.chatbot-toggle-bubble {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--primary-blue);
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 1001; /* Higher than widget when hidden */
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+    border: none; /* Remove default button border */
+}
+
+.chatbot-toggle-bubble:hover {
+    background-color: var(--button-hover);
+    transform: scale(1.05);
+}
+
+.chatbot-toggle-bubble.hidden {
+    display: none;
+}
+
+
+/* Responsive adjustments for dashboard and chatbot */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    .header-left, .header-right {
+        margin-bottom: 10px;
+    }
+    .user-greeting {
+        margin-right: 0;
+    }
+    .dashboard-nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    .dashboard-nav li {
+        margin: 5px 0;
+    }
+    .dashboard-main-content {
+        margin: 15px;
+        padding: 20px;
+    }
+    .chatbot-widget {
+        width: 90%;
+        right: 5%;
+        left: 5%;
+        bottom: 15px;
+        height: 400px; /* Adjust height for smaller screens */
+    }
+    .chatbot-toggle-bubble {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+.chatbot-header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.maximize-chatbot-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.maximize-chatbot-btn:hover {
+  opacity: 1;
+}
+
+.chatbot-widget.fullscreen {
+  width: 100vw;
+  height: 100vh;
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+  z-index: 1100;
+}
